@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 
 const TOTAL_FRAMES = 96;
@@ -31,7 +31,14 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
     offset: ['start start', 'end end'],
   });
 
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  // Spring-damped progress prevents fast-forward jitter when scrolling quickly
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 65,
+    damping: 24,
+    mass: 0.6,
+  });
+
+  const progressWidth = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
 
   useEffect(() => {
     const imgs: HTMLImageElement[] = [];
@@ -59,7 +66,7 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
 
   useEffect(() => {
     let rafId = 0;
-    const unsubscribe = scrollYProgress.on('change', (progress) => {
+    const unsubscribe = smoothProgress.on('change', (progress) => {
       setCaptionIdx(progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2);
 
       const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(progress * (TOTAL_FRAMES - 1))));
@@ -78,10 +85,10 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
       unsubscribe();
       cancelAnimationFrame(rafId);
     };
-  }, [scrollYProgress]);
+  }, [smoothProgress]);
 
   return (
-    <section ref={containerRef} className="relative h-[175vh] bg-[#FFFDF9]">
+    <section ref={containerRef} className="relative h-[300vh] bg-[#FFFDF9]">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-end bg-[#FFFDF9]">
         {/* Fullscreen 16:9 Christmas Hero starting at top-0 (transparent header never cuts it) */}
         <canvas

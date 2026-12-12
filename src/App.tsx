@@ -17,7 +17,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 1.6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -53,11 +53,18 @@ export default function App() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-          <a href="#" className="flex items-center gap-2 min-w-0">
-            <img src={mascotImg} alt="Logo Pipiolín" className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
+          <a
+            href="#"
+            className={`flex items-center gap-2 min-w-0 transition-all ${
+              scrolled
+                ? ''
+                : 'bg-slate-950/65 backdrop-blur-md border border-white/15 rounded-full pl-1.5 pr-3.5 py-1 shadow-lg'
+            }`}
+          >
+            <img src={mascotImg} alt="Logo Pipiolín" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
             <span
-              className={`font-display font-extrabold text-base sm:text-lg tracking-tight whitespace-nowrap ${
-                scrolled ? 'text-slate-950' : 'text-white drop-shadow'
+              className={`font-display font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap ${
+                scrolled ? 'text-slate-950' : 'text-white'
               }`}
             >
               Recreaciones <span className={scrolled ? 'text-rose-600' : 'text-amber-300'}>Pipiolín</span>
@@ -65,8 +72,10 @@ export default function App() {
           </a>
 
           <nav
-            className={`hidden md:flex items-center gap-6 text-sm font-semibold ${
-              scrolled ? 'text-slate-600' : 'text-white/95 drop-shadow'
+            className={`hidden md:flex items-center gap-5 text-sm font-semibold transition-all ${
+              scrolled
+                ? 'text-slate-600'
+                : 'text-white bg-slate-950/65 backdrop-blur-md border border-white/15 rounded-full px-5 py-1.5 shadow-lg'
             }`}
           >
             <a href="#historia" className="hover:opacity-80 transition-opacity">Trayectoria</a>
