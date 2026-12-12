@@ -89,20 +89,25 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
 
   return (
     <section ref={containerRef} className="relative h-[300vh] bg-[#FFFDF9]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-end bg-[#FFFDF9]">
-        {/* Fullscreen 16:9 Christmas Hero starting at top-0 (transparent header never cuts it) */}
-        <canvas
-          ref={canvasRef}
-          width={1440}
-          height={810}
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-        />
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between md:justify-end bg-gradient-to-b from-[#0A4DA2] via-[#1D68C4] to-[#FFFDF9] md:bg-none md:bg-[#FFFDF9]">
+        {/* Mobile: spacer for transparent navbar */}
+        <div className="h-16 shrink-0 md:hidden" />
 
-        {/* Smooth bottom fade into #FFFDF9 */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent pointer-events-none" />
+        {/* Mobile: full-width uncropped 16:9 canvas | Desktop: fullscreen object-cover */}
+        <div className="relative flex-1 md:flex-none md:static w-full flex items-center justify-center min-h-0 px-1 md:px-0">
+          <canvas
+            ref={canvasRef}
+            width={1440}
+            height={810}
+            className="w-full h-auto max-h-full aspect-video rounded-2xl md:rounded-none shadow-2xl md:shadow-none object-contain md:object-cover md:object-center md:absolute md:inset-0 md:w-full md:h-full pointer-events-none"
+          />
+        </div>
 
-        {/* Compact Action Dock (horizontal even on mobile so it never stacks or overlaps) */}
-        <div className="relative z-10 max-w-4xl mx-auto w-full px-3 sm:px-4 pb-5 sm:pb-6 flex flex-col items-center gap-2">
+        {/* Smooth bottom fade into #FFFDF9 on desktop */}
+        <div className="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent pointer-events-none" />
+
+        {/* Compact Action Dock */}
+        <div className="relative z-10 max-w-4xl mx-auto w-full px-3 sm:px-4 pb-5 sm:pb-6 pt-2 flex flex-col items-center gap-2 shrink-0">
           <div className="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-amber-300 tracking-wider shadow text-center">
             {loaded < TOTAL_FRAMES
               ? `CARGANDO SHOW (${Math.round((loaded / TOTAL_FRAMES) * 100)}%)`
