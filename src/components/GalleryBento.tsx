@@ -21,7 +21,7 @@ export function GalleryBento() {
             </h2>
           </div>
           <p className="text-slate-600 text-sm max-w-md">
-            Cumpleaños infantiles, 15 años, activaciones empresariales y eventos en municipios de Nariño.
+            Cumpleaños infantiles, 15 años, eventos empresariales y municipios de Nariño, Cauca y Putumayo. <span className="text-rose-600 font-semibold">(Próximamente: videos de risas en vivo).</span>
           </p>
         </div>
 

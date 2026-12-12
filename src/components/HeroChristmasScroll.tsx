@@ -5,8 +5,8 @@ import { ArrowDownRight, MessageCircle } from 'lucide-react';
 const TOTAL_FRAMES = 96;
 
 const SCROLL_CAPTIONS = [
-  '🎄 ESPECIAL DICIEMBRE · SHOW EN PASTO Y NARIÑO',
-  '🎭 TÍTERES, MAGIA, BURBUJAS Y HORA LOCA',
+  '🎄 ESPECIAL DICIEMBRE · PASTO, NARIÑO, CAUCA Y PUTUMAYO',
+  '🎭 TÍTERES, MAGIA CERTIFICADA, BURBUJAS Y HORA LOCA',
   '👇 ELIGE TU COMBO Y RESERVA TU FECHA',
 ];
 
@@ -81,9 +81,9 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
   }, [scrollYProgress]);
 
   return (
-    <section ref={containerRef} className="relative h-[180vh] bg-[#FFFDF9]">
-      <div className="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col justify-end bg-[#FFFDF9]">
-        {/* Fullscreen 16:9 expanded Christmas Hero controlled by scroll */}
+    <section ref={containerRef} className="relative h-[175vh] bg-[#FFFDF9]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-end bg-[#FFFDF9]">
+        {/* Fullscreen 16:9 Christmas Hero starting at top-0 (transparent header never cuts it) */}
         <canvas
           ref={canvasRef}
           width={1440}
@@ -94,33 +94,33 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
         {/* Smooth bottom fade into #FFFDF9 */}
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent pointer-events-none" />
 
-        {/* Clean Bottom Action Dock */}
-        <div className="relative z-10 max-w-4xl mx-auto w-full px-4 pb-4 sm:pb-6 flex flex-col items-center gap-2">
-          <div className="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-amber-300 tracking-wider shadow">
+        {/* Compact Action Dock (horizontal even on mobile so it never stacks or overlaps) */}
+        <div className="relative z-10 max-w-4xl mx-auto w-full px-3 sm:px-4 pb-5 sm:pb-6 flex flex-col items-center gap-2">
+          <div className="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-amber-300 tracking-wider shadow text-center">
             {loaded < TOTAL_FRAMES
               ? `CARGANDO SHOW (${Math.round((loaded / TOTAL_FRAMES) * 100)}%)`
               : SCROLL_CAPTIONS[captionIdx]}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-2 shadow-2xl">
+          <div className="flex items-center justify-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-1.5 sm:p-2 shadow-2xl">
             <a
               href="#combos"
-              className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md whitespace-nowrap"
             >
-              Ver Combos y Precios
-              <ArrowDownRight className="w-4 h-4" />
+              Ver Combos
+              <ArrowDownRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>
             <button
               type="button"
               onClick={() => onOpenQuote()}
-              className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4" />
-              Reservar por WhatsApp
+              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              Reservar Show
             </button>
           </div>
 
-          <div className="w-40 h-1 rounded-full bg-slate-300/70 overflow-hidden">
+          <div className="w-36 h-1 rounded-full bg-slate-300/70 overflow-hidden">
             <motion.div style={{ width: progressWidth }} className="h-full bg-rose-600 rounded-full" />
           </div>
         </div>

@@ -14,6 +14,14 @@ import { QuoteModal } from './components/QuoteModal';
 export default function App() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [selectedCombo, setSelectedCombo] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -36,29 +44,44 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] light-dots text-slate-900 relative">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#FFFDF9]/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <a href="#" className="flex items-center gap-2.5 min-w-0">
-            <img src={mascotImg} alt="Logo Pipiolín" className="w-9 h-9 object-contain shrink-0" />
-            <span className="font-display font-extrabold text-lg tracking-tight text-slate-950 truncate">
-              Recreaciones <span className="text-rose-600">Pipiolín</span>
+      {/* Transparent Top Navbar over Hero -> Solid translucent on scroll */}
+      <header
+        className={`fixed top-0 inset-x-0 z-30 transition-all duration-200 ${
+          scrolled
+            ? 'border-b border-slate-200/80 bg-[#FFFDF9]/95 backdrop-blur-md shadow-sm'
+            : 'bg-gradient-to-b from-black/45 via-black/15 to-transparent border-b border-transparent'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+          <a href="#" className="flex items-center gap-2 min-w-0">
+            <img src={mascotImg} alt="Logo Pipiolín" className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
+            <span
+              className={`font-display font-extrabold text-base sm:text-lg tracking-tight whitespace-nowrap ${
+                scrolled ? 'text-slate-950' : 'text-white drop-shadow'
+              }`}
+            >
+              Recreaciones <span className={scrolled ? 'text-rose-600' : 'text-amber-300'}>Pipiolín</span>
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#show-en-vivo" className="hover:text-slate-950 transition-colors">El Show</a>
-            <a href="#combos" className="hover:text-slate-950 transition-colors">Combos</a>
-            <a href="#galeria" className="hover:text-slate-950 transition-colors">Galería</a>
+          <nav
+            className={`hidden md:flex items-center gap-6 text-sm font-semibold ${
+              scrolled ? 'text-slate-600' : 'text-white/95 drop-shadow'
+            }`}
+          >
+            <a href="#historia" className="hover:opacity-80 transition-opacity">Trayectoria</a>
+            <a href="#combos" className="hover:opacity-80 transition-opacity">Combos</a>
+            <a href="#galeria" className="hover:opacity-80 transition-opacity">Galería</a>
           </nav>
 
           <button
             type="button"
             onClick={() => openQuote()}
-            className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shrink-0 shadow-sm"
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white shrink-0 shadow-md"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Cotizar · {config.contact.whatsappDisplay}</span>
+            <span className="sm:hidden">Cotizar</span>
+            <span className="hidden sm:inline">Cotizar · {config.contact.whatsappDisplay}</span>
           </button>
         </div>
       </header>
@@ -67,7 +90,7 @@ export default function App() {
         {/* Fullscreen Scroll-Driven Christmas Video Hero */}
         <HeroChristmasScroll onOpenQuote={openQuote} />
 
-        {/* Show Highlights with Scroll-Reactive Titles & Transparent Mascot */}
+        {/* Real Trajectory & Story from PDF + Transparent Mascot */}
         <ShowHighlights />
 
         {/* Dynamic Combos from pipiolin_config.json */}
@@ -77,7 +100,7 @@ export default function App() {
         <GalleryBento />
       </main>
 
-      {/* Footer (extra bottom padding on mobile so floating WhatsApp button never overlaps) */}
+      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white pt-10 pb-24 sm:pb-10 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
           <div className="flex items-center gap-2">
@@ -106,7 +129,7 @@ export default function App() {
       {/* Animated Cartoon Mascot Following Scroll (Desktop only) */}
       <PipiolinGuide />
 
-      {/* Floating WhatsApp CTA (opens Quote Filter Modal first) */}
+      {/* Floating WhatsApp CTA */}
       <WhatsAppFloat onClick={() => openQuote()} />
 
       {/* Pre-WhatsApp Event Filter Modal */}

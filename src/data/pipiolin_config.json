@@ -2,18 +2,26 @@
   "brand": {
     "name": "Recreaciones Pipiolín",
     "characterName": "Payaso Pipiolín",
-    "ownerName": "Sebastián Arias",
+    "ownerName": "Sebastián Camilo Arias",
     "tagline": "Hacer reír a grandes y chicos",
     "city": "Pasto",
     "region": "Nariño",
     "country": "Colombia",
     "coverage": [
       "Pasto",
-      "El Remolino",
-      "Taminango",
-      "El Peñón",
-      "Municipios de Nariño"
-    ]
+      "Nariño",
+      "Cauca",
+      "Putumayo"
+    ],
+    "trajectory": {
+      "startedAge": 11,
+      "proYears": 5,
+      "magicSchool": "Escuela Círculo Mágico Abracadabra (Mago Oswin - Niveles 1 y 2)",
+      "socialWork": [
+        "Fundación Pajiel (3 años con niños y familias)",
+        "Fundación Hogar de Cristo (Adulto Mayor)"
+      ]
+    }
   },
   "contact": {
     "whatsappPrimary": "573164869454",
@@ -25,6 +33,8 @@
   "social": {
     "tiktokUrl": "https://www.tiktok.com/@pipioliin",
     "tiktokHandle": "@pipioliin",
+    "instagramHandle": "@pipiolin.shows",
+    "youtubeName": "Payaso Pipiolín",
     "tiktokStats": {
       "followers": 5532,
       "likes": 88900,
