@@ -73,8 +73,8 @@ export default function App() {
         <GalleryBento />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-10 px-4 sm:px-6">
+      {/* Footer (extra bottom padding on mobile so floating WhatsApp button never overlaps) */}
+      <footer className="border-t border-slate-200 bg-white pt-10 pb-24 sm:pb-10 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-slate-950">{config.brand.name}</span>

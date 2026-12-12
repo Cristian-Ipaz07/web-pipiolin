@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check, Clock, MessageCircle, Star } from 'lucide-react';
 import config from '../data/pipiolin_config.json';
+import { TransparentMascot } from './TransparentMascot';
 
 function formatCOP(value: number): string {
   return new Intl.NumberFormat('es-CO', {
@@ -31,18 +32,9 @@ export function CombosSection() {
           </p>
         </div>
 
-        {/* Mascot pointing directly toward the combos */}
+        {/* Mascot pointing directly toward the combos (100% transparent) */}
         <div className="lg:col-span-4 flex justify-center lg:justify-end">
-          <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden flex items-center justify-center">
-            <video
-              src="/mascot/pointing.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-contain mix-blend-multiply pointer-events-none"
-            />
-          </div>
+          <TransparentMascot name="pointing" className="w-40 h-40 sm:w-48 sm:h-48 object-contain" />
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { PartyPopper, Sparkles, Volume2 } from 'lucide-react';
+import { TransparentMascot } from './TransparentMascot';
 
 const HIGHLIGHTS = [
   {
@@ -35,16 +36,9 @@ export function ShowHighlights() {
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.25 }}
-          className="lg:col-span-5 flex flex-col items-center justify-center rounded-3xl bg-white border border-slate-200/80 p-6 shadow-[0_20px_50px_rgba(15,23,42,0.06)]"
+          className="lg:col-span-5 flex flex-col items-center justify-center p-4"
         >
-          <video
-            src="/mascot/magic.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full max-w-[340px] aspect-square object-contain mix-blend-multiply pointer-events-none"
-          />
+          <TransparentMascot name="magic" className="w-64 h-64 sm:w-80 sm:h-80 object-contain" />
           <span className="mt-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-mono font-bold">
             SHOW EN VIVO · MAGIA Y TÍTERES
           </span>

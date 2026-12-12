@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
 import { X } from 'lucide-react';
+import { TransparentMascot } from './TransparentMascot';
+
+type MascotClip = 'waving' | 'pointing' | 'magic' | 'greeting';
 
 interface MascotState {
-  src: string;
+  clip: MascotClip;
   text: string;
   badge: string;
 }
@@ -12,7 +15,7 @@ const STATES: { threshold: number; state: MascotState }[] = [
   {
     threshold: 0.0,
     state: {
-      src: '/mascot/waving.mp4',
+      clip: 'waving',
       badge: '¡HOLA!',
       text: '¡Bienvenido! Desliza para ver cómo armamos tu fiesta 🎉',
     },
@@ -20,7 +23,7 @@ const STATES: { threshold: number; state: MascotState }[] = [
   {
     threshold: 0.28,
     state: {
-      src: '/mascot/magic.mp4',
+      clip: 'magic',
       badge: 'EL SHOW',
       text: 'Títeres, ventriloquia y magia en vivo para todas las edades ✨',
     },
@@ -28,7 +31,7 @@ const STATES: { threshold: number; state: MascotState }[] = [
   {
     threshold: 0.52,
     state: {
-      src: '/mascot/pointing.mp4',
+      clip: 'pointing',
       badge: 'PLANES',
       text: '¡Mira estos combos! El Combo #2 es el más pedido en Pasto ⭐',
     },
@@ -36,7 +39,7 @@ const STATES: { threshold: number; state: MascotState }[] = [
   {
     threshold: 0.78,
     state: {
-      src: '/mascot/greeting.mp4',
+      clip: 'greeting',
       badge: 'RESERVA',
       text: '¿Te gustó? ¡Separa tu fecha hoy por WhatsApp! 📲',
     },
@@ -54,7 +57,7 @@ export function PipiolinGuide() {
       for (const item of STATES) {
         if (latest >= item.threshold) next = item.state;
       }
-      setCurrent((prev) => (prev.src === next.src ? prev : next));
+      setCurrent((prev) => (prev.clip === next.clip ? prev : next));
     });
   }, [scrollYProgress]);
 
@@ -65,22 +68,14 @@ export function PipiolinGuide() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed bottom-4 left-4 z-40 flex items-end gap-2.5 pointer-events-auto"
+      className="fixed bottom-4 left-4 z-40 hidden lg:flex items-end gap-2 pointer-events-auto"
     >
-      {/* Pure white background video blended seamlessly with mix-blend-multiply */}
-      <div className="relative w-24 h-24 sm:w-36 sm:h-36 shrink-0 rounded-3xl bg-white/80 backdrop-blur-sm border border-slate-200/80 shadow-xl overflow-hidden flex items-center justify-center">
-        <video
-          key={current.src}
-          src={current.src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-contain mix-blend-multiply pointer-events-none"
-        />
+      {/* 100% Transparent Mascot (no white box) */}
+      <div className="w-36 h-36 shrink-0 flex items-end justify-center">
+        <TransparentMascot name={current.clip} className="w-full h-full object-contain" />
       </div>
 
-      <div className="relative hidden sm:block max-w-[230px] rounded-2xl rounded-bl-sm bg-white/95 border border-slate-200 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
+      <div className="relative max-w-[225px] rounded-2xl rounded-bl-sm bg-white/95 border border-slate-200 px-3.5 py-2.5 shadow-xl backdrop-blur-md mb-4">
         <button
           onClick={() => setHidden(true)}
           aria-label="Ocultar asistente Pipiolín"
