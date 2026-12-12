@@ -1,19 +1,16 @@
 import { MessageCircle } from 'lucide-react';
-import config from '../data/pipiolin_config.json';
 
-export function WhatsAppFloat() {
-  const msg = encodeURIComponent(
-    'Hola Pipiolín! Vi tu página web y quiero cotizar un show infantil para mi evento.'
-  );
-  const href = `https://wa.me/${config.contact.whatsappPrimary}?text=${msg}`;
+interface WhatsAppFloatProps {
+  onClick: () => void;
+}
 
+export function WhatsAppFloat({ onClick }: WhatsAppFloatProps) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={onClick}
       aria-label="Cotizar por WhatsApp"
-      className="fixed bottom-5 right-5 z-50 btn-tactile group flex items-center gap-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 shadow-[0_12px_32px_rgba(16,185,129,0.4)]"
+      className="fixed bottom-5 right-5 z-40 btn-tactile group flex items-center gap-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3 shadow-[0_12px_32px_rgba(16,185,129,0.4)]"
     >
       <span className="relative flex h-3 w-3">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
@@ -21,6 +18,6 @@ export function WhatsAppFloat() {
       </span>
       <MessageCircle className="w-5 h-5" />
       <span className="text-sm hidden sm:inline">Cotizar Show</span>
-    </a>
+    </button>
   );
 }

@@ -11,7 +11,11 @@ function formatCOP(value: number): string {
   }).format(value);
 }
 
-export function CombosSection() {
+interface CombosSectionProps {
+  onSelectCombo: (comboLabel: string) => void;
+}
+
+export function CombosSection({ onSelectCombo }: CombosSectionProps) {
   const activeKey = config.activeSeason as keyof typeof config.seasons;
   const activeSeason = config.seasons[activeKey] ?? config.seasons.estandar;
   const combos = activeSeason.combos;
@@ -41,10 +45,7 @@ export function CombosSection() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {combos.map((combo, index) => {
           const isHighlighted = Boolean((combo as { highlighted?: boolean }).highlighted);
-          const waText = encodeURIComponent(
-            `Hola Pipiolín! Vi tu página web y quiero cotizar el ${combo.name} (${combo.duration} - ${formatCOP(combo.price)}) para mi evento.`
-          );
-          const waHref = `https://wa.me/${config.contact.whatsappPrimary}?text=${waText}`;
+          const comboLabel = `${combo.name} (${formatCOP(combo.price)} · ${combo.duration})`;
 
           return (
             <motion.div
@@ -97,10 +98,9 @@ export function CombosSection() {
                 </ul>
               </div>
 
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => onSelectCombo(comboLabel)}
                 className={`btn-tactile w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold ${
                   isHighlighted
                     ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/25'
@@ -109,7 +109,7 @@ export function CombosSection() {
               >
                 <MessageCircle className="w-4 h-4" />
                 Reservar {combo.name}
-              </a>
+              </button>
             </motion.div>
           );
         })}

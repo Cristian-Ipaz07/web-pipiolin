@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { MessageCircle } from 'lucide-react';
 import config from './data/pipiolin_config.json';
@@ -9,8 +9,12 @@ import { CombosSection } from './components/CombosSection';
 import { GalleryBento } from './components/GalleryBento';
 import { PipiolinGuide } from './components/PipiolinGuide';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
+import { QuoteModal } from './components/QuoteModal';
 
 export default function App() {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [selectedCombo, setSelectedCombo] = useState('');
+
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     let rafId = 0;
@@ -25,14 +29,15 @@ export default function App() {
     };
   }, []);
 
-  const heroWa = `https://wa.me/${config.contact.whatsappPrimary}?text=${encodeURIComponent(
-    'Hola Pipiolín! Quiero consultar disponibilidad para un evento.'
-  )}`;
+  const openQuote = (combo = '') => {
+    setSelectedCombo(combo);
+    setQuoteOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] light-dots text-slate-900 relative">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#FFFDF9]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#FFFDF9]/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-2.5 min-w-0">
             <img src={mascotImg} alt="Logo Pipiolín" className="w-9 h-9 object-contain shrink-0" />
@@ -47,27 +52,26 @@ export default function App() {
             <a href="#galeria" className="hover:text-slate-950 transition-colors">Galería</a>
           </nav>
 
-          <a
-            href={heroWa}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openQuote()}
             className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shrink-0 shadow-sm"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>{config.contact.whatsappDisplay}</span>
-          </a>
+            <span>Cotizar · {config.contact.whatsappDisplay}</span>
+          </button>
         </div>
       </header>
 
       <main>
         {/* Fullscreen Scroll-Driven Christmas Video Hero */}
-        <HeroChristmasScroll />
+        <HeroChristmasScroll onOpenQuote={openQuote} />
 
-        {/* Show Highlights with Animated Magic Mascot */}
+        {/* Show Highlights with Scroll-Reactive Titles & Transparent Mascot */}
         <ShowHighlights />
 
-        {/* Dynamic Combos from pipiolin_config.json with Pointing Mascot */}
-        <CombosSection />
+        {/* Dynamic Combos from pipiolin_config.json */}
+        <CombosSection onSelectCombo={openQuote} />
 
         {/* Real Events Gallery & Payment Info */}
         <GalleryBento />
@@ -88,18 +92,29 @@ export default function App() {
             <a href={config.social.facebookShareUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-950 transition-colors">
               Facebook
             </a>
-            <a href={heroWa} target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:text-emerald-700 font-bold">
+            <button
+              type="button"
+              onClick={() => openQuote()}
+              className="text-emerald-600 hover:text-emerald-700 font-bold"
+            >
               WhatsApp {config.contact.whatsappDisplay}
-            </a>
+            </button>
           </div>
         </div>
       </footer>
 
-      {/* Animated Cartoon Mascot Following Scroll Throughout the Whole Page */}
+      {/* Animated Cartoon Mascot Following Scroll (Desktop only) */}
       <PipiolinGuide />
 
-      {/* Floating WhatsApp CTA */}
-      <WhatsAppFloat />
+      {/* Floating WhatsApp CTA (opens Quote Filter Modal first) */}
+      <WhatsAppFloat onClick={() => openQuote()} />
+
+      {/* Pre-WhatsApp Event Filter Modal */}
+      <QuoteModal
+        open={quoteOpen}
+        initialCombo={selectedCombo}
+        onClose={() => setQuoteOpen(false)}
+      />
     </div>
   );
 }
