@@ -44,12 +44,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] light-dots text-slate-900 relative">
-      {/* Top Navbar: Clean white on mobile (since video starts right below), transparent pills over fullscreen Hero on desktop */}
+      {/* Transparent Top Navbar with Pill Contrast over Fullscreen Hero (Mobile + Desktop) */}
       <header
         className={`fixed top-0 inset-x-0 z-30 transition-all duration-200 ${
           scrolled
             ? 'border-b border-slate-200/80 bg-[#FFFDF9]/95 backdrop-blur-md shadow-sm'
-            : 'bg-[#FFFDF9]/95 md:bg-gradient-to-b md:from-black/45 md:via-black/15 md:to-transparent border-b border-slate-200/70 md:border-transparent'
+            : 'bg-gradient-to-b from-black/45 via-black/15 to-transparent border-b border-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -58,16 +58,16 @@ export default function App() {
             className={`flex items-center gap-2 min-w-0 transition-all ${
               scrolled
                 ? ''
-                : 'md:bg-slate-950/65 md:backdrop-blur-md md:border md:border-white/15 md:rounded-full md:pl-1.5 md:pr-3.5 md:py-1 md:shadow-lg'
+                : 'bg-slate-950/65 backdrop-blur-md border border-white/15 rounded-full pl-1.5 pr-3.5 py-1 shadow-lg'
             }`}
           >
             <img src={mascotImg} alt="Logo Pipiolín" className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" />
             <span
-              className={`font-display font-extrabold text-base tracking-tight whitespace-nowrap ${
-                scrolled ? 'text-slate-950' : 'text-slate-950 md:text-white'
+              className={`font-display font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap ${
+                scrolled ? 'text-slate-950' : 'text-white'
               }`}
             >
-              Recreaciones <span className={scrolled ? 'text-rose-600' : 'text-rose-600 md:text-amber-300'}>Pipiolín</span>
+              Recreaciones <span className={scrolled ? 'text-rose-600' : 'text-amber-300'}>Pipiolín</span>
             </span>
           </a>
 

@@ -9,7 +9,7 @@ export function WhatsAppFloat({ onClick }: WhatsAppFloatProps) {
   const [visibleOnMobile, setVisibleOnMobile] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisibleOnMobile(window.scrollY > 420);
+    const onScroll = () => setVisibleOnMobile(window.scrollY > window.innerHeight * 1.8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
