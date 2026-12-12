@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #05070D;
+    color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.stage-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.btn-tactile {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}

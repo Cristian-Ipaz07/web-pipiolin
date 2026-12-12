@@ -1,0 +1,239 @@
+{
+  "brand": {
+    "name": "Recreaciones Pipiolín",
+    "characterName": "Payaso Pipiolín",
+    "ownerName": "Sebastián Arias",
+    "tagline": "Hacer reír a grandes y chicos",
+    "city": "Pasto",
+    "region": "Nariño",
+    "country": "Colombia",
+    "coverage": [
+      "Pasto",
+      "El Remolino",
+      "Taminango",
+      "El Peñón",
+      "Municipios de Nariño"
+    ]
+  },
+  "contact": {
+    "whatsappPrimary": "573164869454",
+    "whatsappDisplay": "316 486 9454",
+    "nequi": "316 486 9454",
+    "daviplata": "316 486 9454",
+    "accountHolder": "Sebastián Arias"
+  },
+  "social": {
+    "tiktokUrl": "https://www.tiktok.com/@pipioliin",
+    "tiktokHandle": "@pipioliin",
+    "tiktokStats": {
+      "followers": 5532,
+      "likes": 88900,
+      "videos": 369
+    },
+    "facebookShareUrl": "https://www.facebook.com/share/19dtAeFKHU/"
+  },
+  "activeSeason": "estandar",
+  "seasons": {
+    "estandar": {
+      "label": "Tarifa Estándar",
+      "combos": [
+        {
+          "id": "combo-1",
+          "name": "Combo #1",
+          "duration": "1 hora",
+          "price": 280000,
+          "currency": "COP",
+          "badge": "Esencial",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Show de ventriloquia",
+            "Sonido, música y micrófono"
+          ]
+        },
+        {
+          "id": "combo-2",
+          "name": "Combo #2",
+          "duration": "1 hora y media",
+          "price": 350000,
+          "currency": "COP",
+          "badge": "Más Popular",
+          "highlighted": true,
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Mini hora loca",
+            "Lluvia de burbujas",
+            "Cámara de humo",
+            "Sonido y música"
+          ]
+        },
+        {
+          "id": "combo-3",
+          "name": "Combo #3",
+          "duration": "2 horas",
+          "price": 450000,
+          "currency": "COP",
+          "badge": "Full Fiesta",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Mini hora loca",
+            "Globoflexia",
+            "Show de magia profesional",
+            "Lluvia de burbujas",
+            "Cámara de humo",
+            "Fiesta espuma (carioca)",
+            "Sonido, micrófono y música"
+          ]
+        }
+      ]
+    },
+    "navidad": {
+      "label": "Temporada Navidad",
+      "combos": [
+        {
+          "id": "combo-1",
+          "name": "Combo #1",
+          "duration": "1 hora",
+          "price": 280000,
+          "currency": "COP",
+          "badge": "Esencial",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Show de ventriloquia",
+            "Sonido, música y micrófono"
+          ]
+        },
+        {
+          "id": "combo-2",
+          "name": "Combo #2",
+          "duration": "1 hora y media",
+          "price": 350000,
+          "currency": "COP",
+          "badge": "Más Popular",
+          "highlighted": true,
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Mini hora loca",
+            "Lluvia de burbujas",
+            "Cámara de humo",
+            "Sonido y música"
+          ]
+        },
+        {
+          "id": "combo-3",
+          "name": "Combo #3",
+          "duration": "2 horas",
+          "price": 450000,
+          "currency": "COP",
+          "badge": "Full Fiesta",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos y concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Mini hora loca",
+            "Globoflexia",
+            "Show de magia profesional",
+            "Lluvia de burbujas",
+            "Cámara de humo",
+            "Fiesta espuma (carioca)",
+            "Sonido, micrófono y música"
+          ]
+        }
+      ]
+    },
+    "halloween": {
+      "label": "Temporada Halloween",
+      "combos": [
+        {
+          "id": "combo-1",
+          "name": "Combo #1",
+          "duration": "1 hora",
+          "price": 300000,
+          "currency": "COP",
+          "badge": "Esencial",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos para niños y niñas",
+            "Concursos",
+            "Dinámicas de integración",
+            "Show de títere + show musical",
+            "Sonido"
+          ]
+        },
+        {
+          "id": "combo-2",
+          "name": "Combo #2",
+          "duration": "1 hora y media",
+          "price": 380000,
+          "currency": "COP",
+          "badge": "Más Popular",
+          "highlighted": true,
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos para niños y niñas",
+            "Concursos",
+            "Dinámicas de integración",
+            "Mini hora loca",
+            "Show de títere + show musical",
+            "Lluvia de burbujas",
+            "Globoflexia",
+            "Sonido y luces"
+          ]
+        },
+        {
+          "id": "combo-3",
+          "name": "Combo #3",
+          "duration": "2 horas",
+          "price": 480000,
+          "currency": "COP",
+          "badge": "Full Fiesta",
+          "features": [
+            "Show de Payaso Pipiolín",
+            "Juegos para niños y niñas",
+            "Concursos",
+            "Dinámicas de integración",
+            "Mini hora loca",
+            "Show de títere + show musical",
+            "Lluvia de burbujas",
+            "Globoflexia",
+            "Sonido y luces",
+            "Show de magia profesional",
+            "Cámara de humo",
+            "Fiesta espuma",
+            "Desfile de disfraces",
+            "Consola DJ"
+          ]
+        }
+      ]
+    }
+  },
+  "additionalCharacters": [
+    "Papá Noel",
+    "El Grinch",
+    "La Monja",
+    "Botargas de León",
+    "Superhéroe"
+  ],
+  "eventTypes": [
+    "Cumpleaños Infantiles",
+    "Fiestas de Navidad y Novenas",
+    "Fiestas de Halloween",
+    "Quince Años",
+    "Eventos Empresariales y Corporativos"
+  ]
+}
