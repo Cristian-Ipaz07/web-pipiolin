@@ -81,29 +81,28 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
   }, [scrollYProgress]);
 
   return (
-    <section ref={containerRef} className="relative h-[175vh] bg-[#FFFDF9]">
-      <div className="sticky top-16 h-[calc(100vh-4rem)] w-full flex flex-col justify-between items-center px-3 sm:px-6 pt-3 pb-4 bg-[#FFFDF9]">
-        {/* Full-frame Christmas Video Canvas (never cropped, never covered by buttons) */}
-        <div className="relative flex-1 w-full max-w-6xl min-h-0 flex items-center justify-center">
-          <canvas
-            ref={canvasRef}
-            width={1440}
-            height={810}
-            className="max-h-full max-w-full w-auto h-auto aspect-video rounded-2xl sm:rounded-3xl shadow-[0_20px_55px_rgba(15,23,42,0.12)] border border-slate-200/80 object-contain pointer-events-none"
-          />
-        </div>
+    <section ref={containerRef} className="relative h-[180vh] bg-[#FFFDF9]">
+      <div className="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col justify-end bg-[#FFFDF9]">
+        {/* Fullscreen 16:9 expanded Christmas Hero controlled by scroll */}
+        <canvas
+          ref={canvasRef}
+          width={1440}
+          height={810}
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
 
-        {/* Action Dock cleanly BELOW the video so Pipiolin's face is 100% visible */}
-        <div className="relative z-10 w-full max-w-3xl pt-3 flex flex-col items-center gap-2 shrink-0">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-mono font-bold text-amber-800">
-              {loaded < TOTAL_FRAMES
-                ? `CARGANDO (${Math.round((loaded / TOTAL_FRAMES) * 100)}%)`
-                : SCROLL_CAPTIONS[captionIdx]}
-            </span>
+        {/* Smooth bottom fade into #FFFDF9 */}
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent pointer-events-none" />
+
+        {/* Clean Bottom Action Dock */}
+        <div className="relative z-10 max-w-4xl mx-auto w-full px-4 pb-4 sm:pb-6 flex flex-col items-center gap-2">
+          <div className="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] sm:text-[11px] font-mono text-amber-300 tracking-wider shadow">
+            {loaded < TOTAL_FRAMES
+              ? `CARGANDO SHOW (${Math.round((loaded / TOTAL_FRAMES) * 100)}%)`
+              : SCROLL_CAPTIONS[captionIdx]}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-2 shadow-2xl">
             <a
               href="#combos"
               className="btn-tactile inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md"
@@ -121,7 +120,7 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
             </button>
           </div>
 
-          <div className="w-40 h-1 rounded-full bg-slate-200 overflow-hidden">
+          <div className="w-40 h-1 rounded-full bg-slate-300/70 overflow-hidden">
             <motion.div style={{ width: progressWidth }} className="h-full bg-rose-600 rounded-full" />
           </div>
         </div>
