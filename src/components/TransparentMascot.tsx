@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type MascotClip = 'waving' | 'pointing' | 'magic' | 'greeting';
 
@@ -8,12 +8,27 @@ interface TransparentMascotProps {
   fps?: number;
 }
 
-const FRAME_COUNT = 24;
+const FRAME_COUNT = 12;
 
-export function TransparentMascot({ name, className = '', fps = 8 }: TransparentMascotProps) {
+export function TransparentMascot({ name, className = '', fps = 4 }: TransparentMascotProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setInView(true);
+      },
+      { rootMargin: '250px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     let active = true;
     const imgs: HTMLImageElement[] = [];
 
@@ -56,7 +71,7 @@ export function TransparentMascot({ name, className = '', fps = 8 }: Transparent
       active = false;
       cancelAnimationFrame(rafId);
     };
-  }, [name, fps]);
+  }, [name, fps, inView]);
 
   return (
     <canvas

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 
-const TOTAL_FRAMES = 96;
+const TOTAL_FRAMES = 32;
 
 const SCROLL_CAPTIONS = [
   '🎄 ESPECIAL DICIEMBRE · PASTO, NARIÑO, CAUCA Y PUTUMAYO',
@@ -56,23 +56,31 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
   const progressWidth = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
 
   useEffect(() => {
-    const imgs: HTMLImageElement[] = [];
+    const imgs: HTMLImageElement[] = new Array(TOTAL_FRAMES);
     let mounted = true;
     setLoaded(0);
 
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.src = isMobile ? mobileFrameUrl(i) : desktopFrameUrl(i);
-      img.onload = () => {
-        if (!mounted) return;
-        setLoaded((c) => c + 1);
-        if (i === 1 && canvasRef.current) {
-          const ctx = canvasRef.current.getContext('2d');
-          if (ctx) ctx.drawImage(img, 0, 0, canvasRef.current.width, canvasRef.current.height);
-        }
-      };
-      imgs.push(img);
-    }
+    // Load frame 1 immediately for instant First Paint, then batch remaining frames
+    const first = new Image();
+    first.src = isMobile ? mobileFrameUrl(1) : desktopFrameUrl(1);
+    first.onload = () => {
+      if (!mounted) return;
+      setLoaded((c) => c + 1);
+      if (canvasRef.current) {
+        const ctx = canvasRef.current.getContext('2d');
+        if (ctx) ctx.drawImage(first, 0, 0, canvasRef.current.width, canvasRef.current.height);
+      }
+      for (let i = 2; i <= TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = isMobile ? mobileFrameUrl(i) : desktopFrameUrl(i);
+        img.onload = () => {
+          if (!mounted) return;
+          setLoaded((c) => c + 1);
+        };
+        imgs[i - 1] = img;
+      }
+    };
+    imgs[0] = first;
     imagesRef.current = imgs;
 
     return () => {
@@ -111,8 +119,8 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
         {/* Adaptive Fullscreen Canvas: 9:16 vertical on mobile, 16:9 horizontal on desktop */}
         <canvas
           ref={canvasRef}
-          width={isMobile ? 720 : 1440}
-          height={isMobile ? 1280 : 810}
+          width={isMobile ? 540 : 1080}
+          height={isMobile ? 960 : 608}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 

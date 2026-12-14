@@ -33,7 +33,7 @@ export function GalleryBento() {
             transition={{ duration: 0.25 }}
             className="md:col-span-7 relative rounded-3xl overflow-hidden border border-slate-200 aspect-[16/10] group shadow-sm"
           >
-            <img src={heroImg} alt="Payaso Pipiolín con títere en Pasto" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img src={heroImg} alt="Payaso Pipiolín con títere en Pasto" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-5">
               <div>
                 <span className="text-xs font-mono text-amber-300 font-bold">SHOW PRINCIPAL</span>
@@ -49,7 +49,7 @@ export function GalleryBento() {
             transition={{ duration: 0.25, delay: 0.05 }}
             className="md:col-span-5 relative rounded-3xl overflow-hidden border border-slate-200 aspect-[16/10] md:aspect-auto group shadow-sm"
           >
-            <img src={eventoNina} alt="Fiesta infantil en Pasto" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <img src={eventoNina} alt="Fiesta infantil en Pasto" loading="lazy" decoding="async" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-5">
               <div>
                 <span className="text-xs font-mono text-rose-300 font-bold">CUMPLEAÑOS</span>
@@ -65,7 +65,7 @@ export function GalleryBento() {
             transition={{ duration: 0.25, delay: 0.08 }}
             className="md:col-span-4 relative rounded-3xl overflow-hidden border border-slate-200 aspect-[4/3] group shadow-sm"
           >
-            <img src={showBosque1} alt="Show de títeres y ventriloquia Pipiolín" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <img src={showBosque1} alt="Show de títeres y ventriloquia Pipiolín" loading="lazy" decoding="async" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-4">
               <p className="text-white font-display font-bold text-base">Títeres & Ventriloquia</p>
             </div>
@@ -78,7 +78,7 @@ export function GalleryBento() {
             transition={{ duration: 0.25, delay: 0.11 }}
             className="md:col-span-4 relative rounded-3xl overflow-hidden border border-slate-200 aspect-[4/3] group shadow-sm"
           >
-            <img src={eventoAdultos} alt="Dinámicas de integración para adultos" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+            <img src={eventoAdultos} alt="Dinámicas de integración para adultos" loading="lazy" decoding="async" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-4">
               <p className="text-white font-display font-bold text-base">Humor para Adultos & Familias</p>
             </div>
@@ -91,7 +91,7 @@ export function GalleryBento() {
             transition={{ duration: 0.25, delay: 0.14 }}
             className="md:col-span-4 relative rounded-3xl overflow-hidden border border-slate-200 aspect-[4/3] group shadow-sm"
           >
-            <img src={activacionPasto} alt="Botargas y activaciones en Pasto" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img src={activacionPasto} alt="Botargas y activaciones en Pasto" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-4">
               <p className="text-white font-display font-bold text-base">Botargas & Activaciones en Pasto</p>
             </div>
