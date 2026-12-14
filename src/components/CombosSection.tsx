@@ -45,7 +45,6 @@ export function CombosSection({ onSelectCombo }: CombosSectionProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {combos.map((combo, index) => {
           const isHighlighted = Boolean((combo as { highlighted?: boolean }).highlighted);
-          const comboLabel = `${combo.name} (${formatCOP(combo.price)} · ${combo.duration})`;
 
           return (
             <motion.div
@@ -100,7 +99,7 @@ export function CombosSection({ onSelectCombo }: CombosSectionProps) {
 
               <button
                 type="button"
-                onClick={() => onSelectCombo(comboLabel)}
+                onClick={() => onSelectCombo(combo.id)}
                 className={`btn-tactile w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold ${
                   isHighlighted
                     ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-600/25'

@@ -10,7 +10,7 @@ interface QuoteModalProps {
 }
 
 export function QuoteModal({ open, initialCombo = '', onClose }: QuoteModalProps) {
-  const [combo, setCombo] = useState(initialCombo || 'Combo #2 ($350.000)');
+  const [comboId, setComboId] = useState(initialCombo || 'combo-2');
   const [eventType, setEventType] = useState(config.eventTypes[0]);
   const [date, setDate] = useState('');
   const [time, setTime] = useState('15:00');
@@ -18,8 +18,10 @@ export function QuoteModal({ open, initialCombo = '', onClose }: QuoteModalProps
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (initialCombo) setCombo(initialCombo);
-  }, [initialCombo]);
+    if (open) {
+      setComboId(initialCombo || 'combo-2');
+    }
+  }, [open, initialCombo]);
 
   useEffect(() => {
     if (!open) return;
@@ -45,9 +47,14 @@ export function QuoteModal({ open, initialCombo = '', onClose }: QuoteModalProps
     }
     setError('');
 
+    const selectedObj = activeCombos.find((c) => c.id === comboId);
+    const planLabel = selectedObj
+      ? `${selectedObj.name} ($${selectedObj.price.toLocaleString('es-CO')} · ${selectedObj.duration})`
+      : 'Necesito asesoría para elegir combo';
+
     const msg = [
       '¡Hola Pipiolín! Quiero cotizar un show con estos datos:',
-      `• *Plan:* ${combo}`,
+      `• *Plan:* ${planLabel}`,
       `• *Tipo de evento:* ${eventType}`,
       `• *Fecha:* ${date}`,
       `• *Hora:* ${time}`,
@@ -105,19 +112,19 @@ export function QuoteModal({ open, initialCombo = '', onClose }: QuoteModalProps
                   Combo / Paquete
                 </label>
                 <select
-                  value={combo}
-                  onChange={(e) => setCombo(e.target.value)}
+                  value={comboId}
+                  onChange={(e) => setComboId(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
                 >
                   {activeCombos.map((c) => {
                     const label = `${c.name} ($${c.price.toLocaleString('es-CO')} · ${c.duration})`;
                     return (
-                      <option key={c.id} value={label}>
+                      <option key={c.id} value={c.id}>
                         {label}
                       </option>
                     );
                   })}
-                  <option value="Necesito asesoría para elegir combo">
+                  <option value="asesoria">
                     Necesito asesoría para elegir combo
                   </option>
                 </select>
