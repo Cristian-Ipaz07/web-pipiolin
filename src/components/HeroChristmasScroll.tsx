@@ -30,13 +30,13 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const [loaded, setLoaded] = useState(0);
   const [captionIdx, setCaptionIdx] = useState(0);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== 'undefined' ? window.innerHeight > window.innerWidth : false
   );
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const update = () => setIsMobile(mq.matches);
+    const mq = window.matchMedia('(orientation: portrait)');
+    const update = () => setIsPortrait(mq.matches);
     update();
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
@@ -62,7 +62,7 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
 
     // Load frame 1 immediately for instant First Paint, then batch remaining frames
     const first = new Image();
-    first.src = isMobile ? mobileFrameUrl(1) : desktopFrameUrl(1);
+    first.src = isPortrait ? mobileFrameUrl(1) : desktopFrameUrl(1);
     first.onload = () => {
       if (!mounted) return;
       setLoaded((c) => c + 1);
@@ -72,7 +72,7 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
       }
       for (let i = 2; i <= TOTAL_FRAMES; i++) {
         const img = new Image();
-        img.src = isMobile ? mobileFrameUrl(i) : desktopFrameUrl(i);
+        img.src = isPortrait ? mobileFrameUrl(i) : desktopFrameUrl(i);
         img.onload = () => {
           if (!mounted) return;
           setLoaded((c) => c + 1);
@@ -86,7 +86,7 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
     return () => {
       mounted = false;
     };
-  }, [isMobile]);
+  }, [isPortrait]);
 
   useEffect(() => {
     let rafId = 0;
@@ -119,8 +119,8 @@ export function HeroChristmasScroll({ onOpenQuote }: HeroChristmasScrollProps) {
         {/* Adaptive Fullscreen Canvas: 9:16 vertical on mobile, 16:9 horizontal on desktop */}
         <canvas
           ref={canvasRef}
-          width={isMobile ? 540 : 1080}
-          height={isMobile ? 960 : 608}
+          width={isPortrait ? 540 : 1080}
+          height={isPortrait ? 960 : 608}
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
